@@ -1,5 +1,4 @@
 import tkinter as tk
-from PIL import Image, ImageTk
 import random
 
 # Game choices
@@ -42,26 +41,17 @@ root.geometry("400x400")
 title = tk.Label(root, text="Rock Paper Scissors Game", font=("Arial", 16, "bold"))
 title.pack(pady=10)
 
-# Load and resize images
-rock_img = Image.open("assets/rock.png").resize((80, 80))
-paper_img = Image.open("assets/paper.png").resize((80, 80))
-scissors_img = Image.open("assets/scissors.png").resize((80, 80))
-
-rock_photo = ImageTk.PhotoImage(rock_img)
-paper_photo = ImageTk.PhotoImage(paper_img)
-scissors_photo = ImageTk.PhotoImage(scissors_img)
-
 # Buttons frame
 frame = tk.Frame(root)
 frame.pack(pady=20)
 
-rock_btn = tk.Button(frame, image=rock_photo, command=lambda: play("Rock"))
+rock_btn = tk.Button(frame, text="✊", font=("Segoe UI Emoji", 40), width=3, command=lambda: play("Rock"))
 rock_btn.grid(row=0, column=0, padx=10)
 
-paper_btn = tk.Button(frame, image=paper_photo, command=lambda: play("Paper"))
+paper_btn = tk.Button(frame, text="✋", font=("Segoe UI Emoji", 40), width=3, command=lambda: play("Paper"))
 paper_btn.grid(row=0, column=1, padx=10)
 
-scissors_btn = tk.Button(frame, image=scissors_photo, command=lambda: play("Scissors"))
+scissors_btn = tk.Button(frame, text="✌️", font=("Segoe UI Emoji", 40), width=3, command=lambda: play("Scissors"))
 scissors_btn.grid(row=0, column=2, padx=10)
 
 # Result label
